@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIC TAC TOE</title>
+    <style>
+        *{margin: 0;padding : 0;}
+        body{
+            background-color: #548687;
+            text-align: center;
+        }
+        .container{
+            height: 70vh;
+            display : flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .game {
+            height: 60vh;
+            width: 60vh;
+            display : flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap:1.5vmin;
+        }
+        .box{
+            height: 18vmin;
+            width: 18vmin;
+            border-radius: 1rem;
+            border: none;
+            box-shadow: 0 0 1rem rgba(0,0,0,0.3);
+            font-size:8vmin;
+            color : #b0413e;
+            background-color: #ffffc7;
+        }
+        #reset{
+            padding:1rem;
+            font-size: 1.25rem;
+            background-color: #191913;
+            color: #fff;
+            border-radius: 1rem;
+            border: none;   
+        }
+        #new_btn{
+            padding:1rem;
+            font-size: 1.25rem;
+            background-color: #191913;
+            color: #fff;
+            border-radius: 1rem;
+            border: none; 
+        }
+        #msg{
+            color:#ffffc7;
+            font-size: 5vmin;
+        }
+        .message{
+            height: 100vmin;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 5rem;
+
+        }
+        .hide{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="message hide">
+        <p id="msg">WINNER</p>
+        <button id="new_btn">New Game</button>
+    </div>
+    <main>
+       <h2>TIC TAC TOE</h2>
+    <div class="container">
+       <div class="game">
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+       </div>
+       </div>
+       <button id="reset">Reset button</button>
+       </main>
+</body>
+<script>
+    let boxes= document.querySelectorAll(".box");
+    let reset= document.querySelector("#reset");
+    let newbtn= document.querySelector("#new_btn");
+    let messageContainer= document.querySelector(".message");
+    let message= document.querySelector("#msg");
+
+
+    let turnO = true;
+
+    const win=[[0,1,2],[0,3,6],[0,4,8],[1,4,7],[2,5,8],[2,4,6],[3,4,5],[6,7,8]];
+    const resetgame=() =>{
+        turnO = true;
+        enableBoxes();
+        messageContainer.classList.add("hide");
+    }
+    boxes.forEach((box)=>{
+        box.addEventListener("click",()=>{
+            if(turnO){
+                box.innerText="O";
+                turnO= false;
+            }else{
+                box.innerText="X";
+                turnO=true;
+            }
+            box.disabled= true;
+
+        checkWinner()
+        })
+    })
+    const enableBoxes= () =>{
+        for (let box of boxes){
+            box.disabled=false;
+            box.innerText="";
+        }
+    }
+    const disableBoxes= () =>{
+        for (let box of boxes){
+            box.disabled=true;
+        }
+    }
+    const showWinner  = (winner)=>{
+       message.innerText= `Congratulations, Winner is ${winner}`;
+        messageContainer.classList.remove("hide");
+        disableBoxes();
+    };
+    const checkWinner =() =>{
+        for (let patterns of win){
+            let pos1= boxes[patterns[0]].innerText;
+            let pos2= boxes[patterns[1]].innerText;
+            let pos3= boxes[patterns[2]].innerText;
+
+            if(pos1 !="" && pos2!="" && pos3!=""){
+                if(pos1===pos2 && pos2===pos3){
+                      showWinner(pos1);
+                }
+            }
+        }}
+    newbtn.addEventListener("click",resetgame);
+    reset.addEventListener("click",resetgame);
+    
+        </script>
+</html>
